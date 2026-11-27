@@ -1,1 +1,64 @@
-Dernek Yazılımı Blog'u
+# Dernek Yazılımı Blog'u
+
+https://www.dernekyazilimi.org/blog/
+
+Türkçe, mobil uyumlu statik blog. Ana siteden **bağımsız** üretir: yazılar bu
+depodaki Markdown dosyalarından derlenir. Ortak tasarım (logo, `style.css`,
+favicon) ana sitenin kökünden mutlak adreslerle paylaşılır; harici font,
+JavaScript veya Python paket bağımlılığı yoktur.
+
+Blog, GitHub Pages **proje sitesi** olarak yayımlanır. Organizasyonun ana
+sitesi `www.dernekyazilimi.org` özel alan adını kullandığından, `blog` deposu
+otomatik olarak `www.dernekyazilimi.org/blog/` yolundan sunulur. Proje
+deposuna ayrı bir `CNAME` eklenmez.
+
+## Yeni yazı ekleme (başka bir yazılımla)
+
+Her yazı `content/posts/` klasöründe bir Markdown (`.md`) dosyasıdır. Dosyayı
+**herhangi bir Markdown editörüyle** yazabilirsiniz — Obsidian, Typora,
+iA Writer, VS Code, MacDown, StackEdit veya benzeri. Kod bilmek gerekmez.
+
+1. `content/posts/` içine `yazi-adresi.md` adında bir dosya oluşturun.
+   Dosya adı, yazının adresidir: `.../blog/yazi-adresi/`.
+2. Dosyanın başına front matter (üstbilgi) ekleyin:
+
+   ```
+   ---
+   title: Yazının başlığı
+   date: 2026-11-27
+   description: Arama ve paylaşım için bir-iki cümlelik özet.
+   author: Ad Soyad        # isteğe bağlı
+   draft: false            # true ise yayımlanmaz (taslak)
+   ---
+   ```
+
+3. Alt tarafa Markdown ile yazıyı yazın.
+4. `python3 scripts/build.py` çalıştırın.
+5. Kaynak (`.md`) ve üretilen HTML dosyalarını birlikte commit edip push edin.
+
+GitHub Pages `main` dalının kök dizininden yayın yapar; üretilmiş HTML depoda
+bulunduğundan Pages tarafında özel derleme gerekmez.
+
+### Desteklenen Markdown
+
+Başlıklar (`##`, `###`, `####`), paragraflar, **kalın**, *italik*, `satır içi
+kod`, bağlantılar `[metin](adres)`, sırasız/sıralı listeler, alıntılar (`>`),
+kod blokları (```` ``` ````) ve yatay çizgi (`---`). `##` başlıklardan yazı
+içi içindekiler listesi otomatik üretilir.
+
+## Üretilen dosyalar
+
+`index.html` (yazı listesi), her yazı için `yazi-adresi/index.html`,
+`sitemap.xml`, `robots.txt` ve `feed.xml` (RSS).
+
+## Yerel önizleme
+
+```
+python3 scripts/build.py
+python3 -m http.server 8090
+```
+
+Önizlemede yazı sayfaları çalışır; ortak `style.css`/logo yalnızca canlı sitede
+(aynı alan adının kökünden) yüklendiği için yerelde stil görünmeyebilir.
+
+Kaynak proje: https://github.com/dernekyazilimi/dernekyazilimi
