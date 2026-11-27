@@ -165,6 +165,35 @@ def parse_post(path):
     return meta, body
 
 
+def render_html_body(html):
+    """Ham HTML gövde (ör. content-manager/Tiptap çıktısı). <h2> başlıklara id
+    ekler ve TOC için (anchor, metin) listesi döndürür. İçerik olduğu gibi kalır."""
+    headings, used = [], set()
+
+    def slug(text):
+        s = re.sub(r'<[^>]+>', '', text)
+        s = re.sub(r'[^a-z0-9ğüşıöç]+', '-', s.lower()).strip('-') or 'baslik'
+        c, k = s, 2
+        while c in used:
+            c = '%s-%d' % (s, k); k += 1
+        used.add(c)
+        return c
+
+    def repl(m):
+        attrs, inner = m.group(1), m.group(2)
+        if re.search(r'\bid=', attrs):
+            a = re.search(r'id="([^"]+)"', attrs)
+            anchor = a.group(1) if a else slug(inner)
+        else:
+            anchor = slug(inner)
+            attrs = (attrs + ' id="%s"' % anchor).strip()
+        headings.append((anchor, re.sub(r'<[^>]+>', '', inner).strip()))
+        return '<h2 %s>%s</h2>' % (attrs.strip(), inner) if attrs.strip() else '<h2 id="%s">%s</h2>' % (anchor, inner)
+
+    out = re.sub(r'<h2([^>]*)>(.*?)</h2>', repl, html, flags=re.S)
+    return out, headings
+
+
 def human_date(iso):
     try:
         y, mo, d = (int(x) for x in iso.split('-')[:3])
@@ -245,18 +274,18 @@ def shell(url, title, description, body, breadcrumb=None, article_meta=None):
 # --------------------------------------------------------------------------- #
 def build():
     posts = []
-    for p in sorted(POSTS_DIR.glob('*.md')):
+    for p in sorted(list(POSTS_DIR.glob('*.md')) + list(POSTS_DIR.glob('*.html'))):
         meta, body = parse_post(p)
         if str(meta.get('draft', '')).lower() == 'true':
             continue
-        posts.append((meta, body))
+        posts.append((meta, body, p.suffix.lower()))
     # tarihe göre yeni→eski
     posts.sort(key=lambda mb: mb[0].get('date', ''), reverse=True)
 
     # her yazı sayfası
-    for meta, body in posts:
+    for meta, body, fmt in posts:
         slug = meta['slug']
-        html_body, headings = render_markdown(body)
+        html_body, headings = render_html_body(body) if fmt == '.html' else render_markdown(body)
         url = BASE + PREFIX + '/' + slug + '/'
         toc = ''.join('<a href="#%s">%s</a>' % (a, t) for a, t in headings)
         byline = []
@@ -278,7 +307,7 @@ def build():
 
     # blog ana sayfası (yazı listesi)
     cards = []
-    for meta, _ in posts:
+    for meta, _, _ in posts:
         d = human_date(meta['date']) if meta.get('date') else ''
         cards.append('''<article><p class="eyebrow">%s</p><h2><a href="%s/%s/">%s</a></h2><p>%s</p></article>''' % (
             escape(d), PREFIX, meta['slug'], escape(meta['title']), escape(meta.get('description', ''))))
@@ -291,7 +320,7 @@ def build():
               index_body), encoding='utf-8')
 
     # sitemap
-    urls = [BASE + PREFIX + '/'] + [BASE + PREFIX + '/' + m['slug'] + '/' for m, _ in posts]
+    urls = [BASE + PREFIX + '/'] + [BASE + PREFIX + '/' + m['slug'] + '/' for m, _, _ in posts]
     today = date.today().isoformat()
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -306,7 +335,7 @@ def build():
 
     # RSS feed
     items = []
-    for meta, body in posts[:20]:
+    for meta, body, _ in posts[:20]:
         link = BASE + PREFIX + '/' + meta['slug'] + '/'
         items.append('<item><title>%s</title><link>%s</link><guid>%s</guid><description>%s</description></item>'
                      % (escape(meta['title']), link, link, escape(meta.get('description', ''))))

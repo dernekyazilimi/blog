@@ -36,6 +36,20 @@ iA Writer, VS Code, MacDown, StackEdit veya benzeri. Kod bilmek gerekmez.
 4. `python3 scripts/build.py` çalıştırın.
 5. Kaynak (`.md`) ve üretilen HTML dosyalarını birlikte commit edip push edin.
 
+> **Otomatik derleme (CI):** `content/posts/`, `scripts/` veya `blog.css`
+> değişip `main`'e push edilince `.github/workflows/build.yml` derlemeyi
+> çalıştırır ve üretilen HTML'i geri commit eder. Yani yalnızca kaynak dosyayı
+> (ör. bir `.md`) push etmeniz yeterlidir; HTML'i yerelde üretmek zorunda
+> değilsiniz. Bu, içeriğin **başka bir yazılımla** (ör. content-manager) GitHub
+> API üzerinden eklenmesini de mümkün kılar.
+
+### HTML gövdeli yazılar
+
+Yazı dosyası `.md` yerine `.html` de olabilir. Bu durumda gövde Markdown'a
+çevrilmeden **olduğu gibi** kullanılır; yalnızca `<h2>` başlıklara id eklenip
+içindekiler listesi üretilir. Front matter aynıdır. Bu biçim, zengin editör
+(Tiptap vb.) çıktısını tam sadakatle yayımlamak için kullanılır.
+
 GitHub Pages `main` dalının kök dizininden yayın yapar; üretilmiş HTML depoda
 bulunduğundan Pages tarafında özel derleme gerekmez.
 
