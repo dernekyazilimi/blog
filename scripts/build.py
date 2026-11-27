@@ -40,6 +40,7 @@ NAV = [
     ('/entegrasyonlar/', 'Entegrasyonlar', False),
     ('/kurulum/', 'Kurulum', False),
     ('/katki/', 'Katkı', False),
+    ('/sss/', 'SSS', False),
     (PREFIX + '/', 'Blog', True),
 ]
 BRAND = '<img class="brand-svg" src="%s/assets/logo/logo.svg" alt="Dernek Yazılımı" width="209" height="40">' % ASSETS
