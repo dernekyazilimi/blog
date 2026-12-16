@@ -1,0 +1,69 @@
+---
+title: "Derneğiniz İçin e-Yazışma: PDF İmzalama ve EYP Paketi Hazırlama"
+date: 2026-12-16
+description: "Dernek Yazılımı'nda resmî yazı nasıl sayı alır, PDF nasıl e-imzalanır ve EYP paketi nasıl hazırlanır? eyazisma.com.tr ile ortak açık kaynak kütüphane ve araçlar üzerinden adım adım anlatıyoruz."
+author: "Dernek Yazılımı"
+draft: false
+---
+<p>Bir derneğin kamu kurumlarıyla yazışması çoğu zaman aynı döngüyle ilerler: yazı hazırlanır, sayı verilir, imzalanır ve karşı tarafa gönderilir. Resmî kurumlar bu gönderim için e-Yazışma Paketi (EYP, <code>.eyp</code> uzantılı dosya) kullanır. Dernek Yazılımı'nın Yazışmalar modülü, yazının taslağından imzalı pakete kadar bu adımları tek yerde toplar. Bu yazıda özellikle iki konuya bakıyoruz: PDF imzalama ve EYP hazırlama.</p>
+
+<h2>Açık kaynak temel: eyazisma.com.tr ile aynı kütüphane ve araçlar</h2>
+
+<p>Modülün e-Yazışma tarafı kapalı bir bileşene dayanmaz. <a href="https://www.eyazisma.com.tr/">eyazisma.com.tr</a> hizmetinin kullandığı açık kaynak kütüphane ve imza araçlarını Dernek Yazılımı da kullanır. Hepsi GitHub'da, MIT lisansıyla yayımlanır:</p>
+
+<ul>
+<li><a href="https://github.com/bahricanli/eyazisma">bahricanli/eyazisma</a>: EYP paketlerini oluşturan, okuyan ve denetleyen PHP kütüphanesi (güncel 2.x ve 2.0 öncesi yapı).</li>
+<li><a href="https://github.com/bahricanli/eyazisma-imza">bahricanli/eyazisma-imza</a>: imzacının bilgisayarında çalışan, akıllı kart ya da token ile imza atan uygulama (Windows, macOS, Linux).</li>
+<li><a href="https://github.com/bahricanli/eyazisma-imza-chrome">Chrome</a> ve <a href="https://github.com/bahricanli/eyazisma-imza-firefox">Firefox</a> eklentileri: portaldaki imza düğmesini bu uygulamaya bağlar.</li>
+</ul>
+
+<p>Böylece derneğiniz paketin nasıl üretildiğini inceleyebilir, hataları bildirebilir ve katkı verebilir. Aynı kütüphaneyi kendi PHP projenizde de kullanabilirsiniz.</p>
+
+<h2>Önce yazı: taslak, onay ve sayı</h2>
+
+<p>Yazıyı portalda yazabilir ya da dışarıda hazırlanmış, sayısı ve tarihi üzerinde olan bir PDF'i yükleyebilirsiniz. Taslak onaya gönderilir. Portalda yazılan yazı onaylandığında yılın sıradaki sayısını alır. Sayı biçimi ayarlanabilir; dernek kütük numarası, yıl ve sıra numarası kullanılabilir. Sayı aldıktan sonra içerik ve ekler değiştirilemez. İptal edilen yazının sayısı da başka yazıya verilmez.</p>
+
+<h2>PDF imzalama</h2>
+
+<p>Sayı verilen yazının PDF'ine her sayfanın altına bir doğrulama alanı eklenir: elektronik imza ibaresi, belge doğrulama kodu, doğrulama adresi, yazı numarası ve QR kod. Bu alan imzadan <strong>önce</strong> eklenir, böylece imza bu bilgileri de kapsar.</p>
+
+<p>Ardından PDF iki yoldan biriyle imzalanır:</p>
+
+<ol>
+<li><strong>İmza uygulamasıyla:</strong> Portal 15 dakika geçerli, tek kullanımlık bir bağlantı üretir. Uygulama imzalanacak veriyi alır, imzacı kartını ve sertifikasını seçip PIN'ini kendi bilgisayarında girer. İmza portala döner ve PDF'e yerleştirilir. PIN ve özel anahtar sunucuya gitmez.</li>
+<li><strong>Dışarıda imzalayıp yükleyerek:</strong> Doğrulama alanı eklenmiş PDF'i indirir, kullandığınız imza programında artımlı kaydetme ile imzalar ve geri yüklersiniz. Portal, indirilen içeriğin değiştirilmediğini ve elektronik imzanın belgenin tamamını kapsadığını denetler.</li>
+</ol>
+
+<p>İki yolda da portal, imzacının sertifika zincirini ve iptal durumunu PDF üzerinde denetlemez.</p>
+
+<h2>EYP paketi hazırlama</h2>
+
+<p>İmzalı PDF yüklendikten sonra "Paketi oluştur" adımı açılır. Paket; imzalı üst yazıyı, ekleri, alıcıları, ilgileri ve üstveriyi bir araya getirir. Kamu kurumu alıcılar için DETSİS, şirket ve dernek gibi tüzel kişiler için MERSİS numarası gerekir.</p>
+
+<p>İki paket yapısından birini seçersiniz:</p>
+
+<ul>
+<li><strong>2.0 öncesi yapı:</strong> Paket yalnız e-imza ile tamamlanır. Kurumlar arasında hâlâ kullanılıyor. E-mühür isteğe bağlı olarak sonradan eklenebilir.</li>
+<li><strong>2.x yapısı:</strong> E-imza ve ardından kurumun e-mührü gerekir. Derneğin MERSİS numarası da tanımlı olmalıdır.</li>
+</ul>
+
+<p>Paket imzası PDF imzasından ayrı bir adımdır. Portal paketin özetini (<code>PaketOzeti.xml</code>) hazırlar; imza uygulamasıyla imzalayabilir ya da özeti indirip dışarıda imzaladıktan sonra yükleyebilirsiniz. Mühür adımında <code>NihaiOzet.xml</code> mühürlenip pakete eklenir. Tamamlanan paketi <code>.eyp</code> olarak indirirsiniz.</p>
+
+<h2>Alıcı tarafı: doğrulama ve gelen evrak</h2>
+
+<p>Yazıdaki QR kod ya da doğrulama kodu, herkese açık doğrulama sayfasına götürür. Sayfada yazının kendisi ve ekleri görülebilir; kodu elle girerken yazının sayısı da istenir. QR kodu ya da doğrulama kodunu bilen kişi yazıyı açabileceği için, yazıyı kiminle paylaştığınızı buna göre düşünün.</p>
+
+<p>Derneğe gelen EYP ya da PDF dosyaları da ayrı bir sıra numarasıyla kaydedilir. Gelen paketlerde imza ve mühür sertifika zinciri, iptal durumu ve zaman damgası açısından denetlenir; sonuç evrak kaydında saklanır.</p>
+
+<h2>Bilmeniz gereken sınırlar</h2>
+
+<ul>
+<li>İmza uygulaması hâlâ <strong>deneysel</strong> durumda. Kartınızla önce bir deneme yapın.</li>
+<li>Uygulama uzun dönemli imza (CAdES-X Long) ve arşiv mührü (CAdES-A) üretmez. Bu nedenle 2.x paketinin imza ve mührü, ayrıca 2.0 öncesi pakete eklenecek isteğe bağlı mühür, bu düzeyleri destekleyen başka bir araçla atılıp portala yüklenmelidir. Uygulamayla paket imzalamak için bugün 2.0 öncesi yapı uygundur.</li>
+<li>Portalın ürettiği üst yazı PDF'i PDF/A biçiminde değildir.</li>
+<li>Paketi ilk kez bir kuruma göndermeden önce, alıcının kullandığı yazılımda ya da resmî bir doğrulama aracında açılıp açılmadığını kontrol edin.</li>
+</ul>
+
+<h2>Deneyin</h2>
+
+<p>Yazışmalar modülü, Dernek Yazılımı'nda <code>.env</code> dosyasına <code>MODULE_CORRESPONDENCE=true</code> eklenerek açılır. Ardından yazışma ayarlarından sayı biçimini, paket yapısını ve varsa zaman damgası hizmetini tanımlayabilirsiniz. Kurulum için <a href="https://www.dernekyazilimi.org/kurulum/">kurulum rehberine</a>, kaynak kodu için <a href="https://github.com/dernekyazilimi">GitHub depolarımıza</a> göz atın.</p>
