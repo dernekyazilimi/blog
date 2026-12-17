@@ -27,7 +27,7 @@ import re
 import json
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = 'https://www.dernekyazilimi.org'
+BASE = 'https://www.dernekyazilimi.org.tr'
 PREFIX = '/blog'                      # blogun yayın yolu (GitHub Pages proje sitesi)
 ASSETS = BASE                         # ortak varlıklar ana sitenin kökünden
 POSTS_DIR = ROOT / 'content' / 'posts'

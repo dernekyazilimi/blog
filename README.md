@@ -1,6 +1,6 @@
 # Dernek Yazılımı Blog'u
 
-https://www.dernekyazilimi.org/blog/
+https://www.dernekyazilimi.org.tr/blog/
 
 Türkçe, mobil uyumlu statik blog. Ana siteden **bağımsız** üretir: yazılar bu
 depodaki Markdown dosyalarından derlenir. Ortak tasarım (logo, `style.css`,
@@ -8,8 +8,8 @@ favicon) ana sitenin kökünden mutlak adreslerle paylaşılır; harici font,
 JavaScript veya Python paket bağımlılığı yoktur.
 
 Blog, GitHub Pages **proje sitesi** olarak yayımlanır. Organizasyonun ana
-sitesi `www.dernekyazilimi.org` özel alan adını kullandığından, `blog` deposu
-otomatik olarak `www.dernekyazilimi.org/blog/` yolundan sunulur. Proje
+sitesi `www.dernekyazilimi.org.tr` özel alan adını kullandığından, `blog` deposu
+otomatik olarak `www.dernekyazilimi.org.tr/blog/` yolundan sunulur. Proje
 deposuna ayrı bir `CNAME` eklenmez.
 
 ## Yeni yazı ekleme (başka bir yazılımla)
