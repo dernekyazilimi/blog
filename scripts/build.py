@@ -328,11 +328,6 @@ def build():
                   % (u, (posts[i-1][0].get('date') or today) if i else today) for i, u in enumerate(urls))
         + '</urlset>\n', encoding='utf-8')
 
-    # robots
-    (ROOT / 'robots.txt').write_text(
-        'User-agent: *\nAllow: /\nDisallow: /content/\nDisallow: /scripts/\n\nSitemap: %s%s/sitemap.xml\n'
-        % (BASE, PREFIX), encoding='utf-8')
-
     # RSS feed
     items = []
     for meta, body, _ in posts[:20]:
@@ -345,7 +340,7 @@ def build():
         '<description>Dernek Yazılımı projesinden yazılar.</description><language>tr-TR</language>%s'
         '</channel></rss>\n' % (BASE, PREFIX, ''.join(items)), encoding='utf-8')
 
-    print('Üretildi: %d yazı + index, sitemap, robots, feed.' % len(posts))
+    print('Üretildi: %d yazı + index, sitemap, feed.' % len(posts))
 
 
 if __name__ == '__main__':

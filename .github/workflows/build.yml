@@ -32,11 +32,14 @@ jobs:
       - name: Derle
         run: python3 scripts/build.py
 
+      - name: Canonical ve sitemap kontrolü
+        run: python3 scripts/check.py
+
       - name: Üretilen HTML'i commit et
         run: |
           git config user.name 'blog-bot'
           git config user.email 'blog-bot@users.noreply.github.com'
-          git add index.html sitemap.xml robots.txt feed.xml '*/index.html'
+          git add index.html sitemap.xml feed.xml '*/index.html'
           if git diff --cached --quiet; then
             echo 'Değişiklik yok.'
           else

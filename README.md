@@ -63,7 +63,15 @@ içi içindekiler listesi otomatik üretilir.
 ## Üretilen dosyalar
 
 `index.html` (yazı listesi), her yazı için `yazi-adresi/index.html`,
-`sitemap.xml`, `robots.txt` ve `feed.xml` (RSS).
+`sitemap.xml` ve `feed.xml` (RSS).
+
+Tarama kuralları yalnızca `https://www.dernekyazilimi.org.tr/robots.txt` adresinde,
+ana site deposunda yönetilir. `/blog/robots.txt` arama motorları için geçerli
+değildir. Ana sitenin kök dosyasında `/blog/content/` ve `/blog/scripts/`
+tarama dışında tutulur; blog sayfaları, sitemap, RSS ve CSS açık kalır.
+
+Derlemeden sonra `python3 scripts/check.py` ile canonical, Open Graph, JSON-LD,
+site haritası ve RSS adreslerinin tutarlılığını kontrol edin.
 
 ## Yerel önizleme
 
