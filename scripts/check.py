@@ -85,6 +85,9 @@ def check(site_root=None):
 
     for path, url in expected.items():
         page = Page(path)
+        html = path.read_text(encoding='utf-8')
+        assert 'gtm.js?id=GTM-' in html and 'id="cookie-banner"' in html, (path, 'consent/GTM missing')
+        assert html.index("gtag('consent', 'default'") < html.index('gtm.js?id='), path
         assert page.canonicals == [url], (path, page.canonicals, url)
         assert page.og_urls == [url], (path, page.og_urls, url)
         assert len(page.robots) == 1 and 'noindex' not in page.robots[0].lower(), path
