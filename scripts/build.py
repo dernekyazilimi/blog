@@ -205,6 +205,9 @@ def human_date(iso):
 # --------------------------------------------------------------------------- #
 # HTML iskeleti
 # --------------------------------------------------------------------------- #
+# Footer sosyal medya hesapları
+SOCIAL = '<ul class="footer-social" aria-label="Sosyal medya hesapları"><li><a href="https://x.com/dernekyazilimi" rel="me noopener">X</a></li><li><a href="https://www.facebook.com/dernekyazilimi" rel="me noopener">Facebook</a></li><li><a href="https://www.instagram.com/dernekyazilimi" rel="me noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/dernekyazilimi" rel="me noopener">LinkedIn</a></li><li><a href="https://www.threads.com/@dernekyazilimi" rel="me noopener">Threads</a></li></ul>'
+
 def shell(url, title, description, body, breadcrumb=None, article_meta=None):
     full = '%s — Dernek Yazılımı Blog' % title
     graph = [
@@ -260,13 +263,13 @@ def shell(url, title, description, body, breadcrumb=None, article_meta=None):
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="header wrap site-header"><a class="brand" href="/" aria-label="Dernek Yazılımı ana sayfa">%s</a><nav aria-label="Ana menü">%s<a class="nav-cta" href="%s">GitHub ↗</a></nav></header>
 %s
-<footer class="wrap site-footer"><div class="footer-brand"><a class="brand" href="/">%s</a><p>Ortak ihtiyaçlar. Özgür çözümler.</p></div><nav aria-labelledby="footer-project-title"><span class="footer-title" id="footer-project-title">Proje</span><a href="/hakkinda/#logo">Proje Logosu</a><a href="/lisans/">Proje Lisansı</a><a href="/katki/">Katkıda Bulunma Rehberi</a><a href="%s">GitHub Proje Depoları ↗</a></nav><nav class="footer-legal" aria-labelledby="footer-legal-title"><span class="footer-title" id="footer-legal-title">Sözleşmeler ve politikalar</span>%s</nav></footer>
+<footer class="wrap site-footer"><div class="footer-brand"><a class="brand" href="/">%s</a><p>Ortak ihtiyaçlar. Özgür çözümler.</p>%s</div><nav aria-labelledby="footer-project-title"><span class="footer-title" id="footer-project-title">Proje</span><a href="/hakkinda/#logo">Proje Logosu</a><a href="/lisans/">Proje Lisansı</a><a href="/katki/">Katkıda Bulunma Rehberi</a><a href="%s">GitHub Proje Depoları ↗</a></nav><nav class="footer-legal" aria-labelledby="footer-legal-title"><span class="footer-title" id="footer-legal-title">Sözleşmeler ve politikalar</span>%s</nav></footer>
 </body></html>''' % (
         escape(title), escape(description, quote=True), url,
         escape(title, quote=True), escape(description, quote=True), og_type, url,
         ASSETS, escape(full, quote=True), escape(description, quote=True), ASSETS, sd,
         BASE + PREFIX, BASE + PREFIX, ASSETS, ASSETS, BASE + PREFIX,
-        BRAND, links, GH, body, BRAND, GH, policy_links)
+        BRAND, links, GH, body, BRAND, SOCIAL, GH, policy_links)
 
 
 # --------------------------------------------------------------------------- #
