@@ -267,7 +267,7 @@ def shell(url, title, description, body, breadcrumb=None, article_meta=None):
 <script type="application/ld+json">%s</script>
 <link rel="alternate" type="application/rss+xml" title="Dernek Yazılımı Blog" href="%s/feed.xml">
 <link rel="sitemap" type="application/xml" href="%s/sitemap.xml">
-<link rel="icon" href="%s/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="%s/style.css"><link rel="stylesheet" href="%s/blog.css">
+<link rel="icon" href="%s/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="%s/style.css?v=20261230-ikon"><link rel="stylesheet" href="%s/blog.css">
 </head><body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="header wrap site-header"><a class="brand" href="/" aria-label="Dernek Yazılımı ana sayfa">%s</a><nav aria-label="Ana menü">%s<a class="nav-cta" href="%s">GitHub ↗</a></nav></header>
